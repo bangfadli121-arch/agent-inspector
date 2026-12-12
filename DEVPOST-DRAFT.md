@@ -1,4 +1,4 @@
-# Devpost draft — Agent Inspector (do not submit until video + public URL ready)
+# Devpost draft — Agent Inspector (do not submit until video ready; public URL live 12 Dec 2026)
 
 **Project name:** Agent Inspector — grade any open agentic website
 
@@ -53,8 +53,8 @@ on an application server.
 javascript, html, css, neuro-san-hocon, nsdeploy-runtime, mozilla-otari (BYOK)
 
 ## Try it out
-- Public URL: TODO after deploy (GitHub Pages)
-- Repo: TODO after push
+- Public URL: https://bangfadli121-arch.github.io/agent-inspector/
+- Repo: https://github.com/bangfadli121-arch/agent-inspector
 
 ## Video script (<2 min, entrant explains on camera/voice — no AI narration)
 1. (0:00) "I'm Fadli. Agent Inspector grades agentic websites against the open agentic web spec."
