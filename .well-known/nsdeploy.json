@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agent_inspector",
+      "front_man": "inspector_front",
+      "aliases": [
+        "agent_inspector",
+        "inspector_front"
+      ],
+      "url": "agent_inspector"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

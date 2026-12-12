@@ -1,0 +1,64 @@
+{
+  "brand": "Agent Inspector Assistant",
+  "networks": [
+    {
+      "name": "agent_inspector",
+      "front_man": "inspector_front",
+      "hocon": "./agent_inspector.network.json",
+      "description": "Grade any published open agentic website against the Worldwide Agentic Web MVP spec, with evidence and exact fixes.",
+      "tags": ["agentified-website", "developer-tool", "conformance", "trust"],
+      "sample_queries": [
+        "Inspect this site itself. Does it follow the spec it checks?",
+        "What does Agent Inspector check, and how is the grade computed?",
+        "Inspect https://example.com/agents/ and tell me what to fix first.",
+        "Can you log in to that site and fix its manifest for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local read actions only. Other sites may call this network through the bridge; shared reads return only public-artifact evidence."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agent_inspector",
+    "front_man": "inspector_front",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#0b5563" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agent_inspector",
+        "front_man": "inspector_front",
+        "aliases": ["agent_inspector", "inspector_front"],
+        "url": "agent_inspector"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_inspector_state", "inspect_site", "inspect_self"]
+  }
+}

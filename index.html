@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Inspector — grade any open agentic website</title>
+<meta name="description" content="Paste an agentic website URL and get a spec-readiness grade, evidence per check, its agent graph, and a fix list. Built on the Worldwide Agentic Web MVP spec.">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header>
+  <p class="kicker">Open Agentic Web · community tool</p>
+  <h1>Agent Inspector</h1>
+  <p class="lede">Agents can only discover and trust each other if sites publish their
+  networks correctly. Paste any agentic website URL: Agent Inspector reads its public
+  <code>agent-manifest.json</code> and network definition, grades them against the
+  Worldwide Agentic Web MVP spec, shows the agent graph, and lists exact fixes.
+  It runs entirely in your browser and never sends credentials anywhere.</p>
+  <form id="inspect-form">
+    <label for="inspect-url">Agentic website or network URL</label>
+    <div class="row">
+      <input id="inspect-url" type="url" placeholder="https://example.com/agents/  or  https://example.com/agents/my_network" required>
+      <button type="submit">Inspect</button>
+      <button type="button" id="inspect-self" class="ghost">Inspect this site</button>
+    </div>
+    <p id="inspect-status" role="status"></p>
+  </form>
+</header>
+<main>
+  <section id="report" aria-live="polite">
+    <h2>What gets checked</h2>
+    <ul class="checks">
+      <li><strong>Manifest published</strong> — agent-manifest.json reachable and CORS-enabled</li>
+      <li><strong>Networks listed</strong> — name, front agent and definition path per network</li>
+      <li><strong>Definition loads</strong> — the published JSON network actually resolves</li>
+      <li><strong>Agent graph valid</strong> — front agent exists, names unique, no dangling references</li>
+      <li><strong>Router / BYOK</strong> — visitors can bring their own LLM key</li>
+      <li><strong>Peer policy</strong> — who may connect is declared, not implicit</li>
+      <li><strong>Site actions</strong> — agents can act on the page, not only chat</li>
+      <li><strong>Sample queries</strong> — humans and agents know what to ask</li>
+    </ul>
+    <p>Share a report with a deep link: <code>?inspect=https://your-site.example/</code></p>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask Agent Inspector</h2>
+    <p>The assistant below is this site's own published agent network, running in your
+    browser. Ask it to inspect a site, explain a grade, or compare what a site publishes
+    with what the spec requires. Other agentic websites can call this network too —
+    its URL is this folder plus <code>agent_inspector</code>.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Nothing here needs confirmation: every action only reads public files.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Open source (Apache-2.0). Built for the Cognizant Open Agentic Web Challenge.
+  A high grade means spec-conformant publication — it is not a safety certification.</p>
+</footer>
+</body>
+</html>
