@@ -39,10 +39,16 @@ inspector manual jalan tanpa key.
 - Repo lokal siap push: commit awal ada, LICENSE Apache-2.0, README,
   DEVPOST-DRAFT.md (writeup + skrip video <2 menit).
 
+## Deploy (12 Des 2026 21:42 WIB)
+- Repo publik: https://github.com/bangfadli121-arch/agent-inspector
+  (63 file, commit 312abdd, branch main).
+- URL publik GitHub Pages: https://bangfadli121-arch.github.io/agent-inspector/
+- Terverifikasi fetch: halaman utama 200 (3.810 byte),
+  `agent-manifest.json` 200 (2.151 byte) CORS `*`,
+  `agent_inspector.network.json` 200 (5.713 byte) CORS `*`.
+
 ## Belum / blocker
-1. **Deploy URL publik BELUM**: token GitHub fadli kedaluwarsa (401, dibuat
-   12 Nov, umur 30 hari). Jalur gratis tanpa kartu = GitHub Pages setelah
-   fadli buat token baru / push sendiri. Jangan daftar layanan baru.
+1. Deploy selesai (lihat di atas).
 2. **Video belum dibuat** (wajib suara fadli sendiri, narasi AI dilarang).
    Skrip ada di DEVPOST-DRAFT.md.
 3. Belum register/join hackathon di Devpost, belum submit (sesuai tugas).
@@ -50,8 +56,8 @@ inspector manual jalan tanpa key.
    milik pengunjung; jangan pakai key fadli tanpa kata dia).
 
 ## Langkah berikut
-1. Fadli: token GitHub baru → push repo `agent-inspector` → aktifkan
-   GitHub Pages → verifikasi URL publik + CORS + self-inspect dari URL itu.
+1. Selesai 12 Des 2026: repo ter-push, GitHub Pages live, URL publik +
+   manifest + network terverifikasi 200 + CORS `*`.
 2. Fadli: rekam video <2 menit pakai skrip, upload YouTube publik.
 3. Join hackathon Devpost, isi submission dari DEVPOST-DRAFT.md, submit
    sebelum 11 Jan 2027 23:00 WIB (minta kata fadli dulu).
