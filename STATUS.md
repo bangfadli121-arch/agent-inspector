@@ -1,4 +1,4 @@
-# Cognizant Open Agentic Web Challenge — STATUS (12 Des 2026 malam)
+# Cognizant Open Agentic Web Challenge — STATUS (update QA 13 Des 2026 pagi)
 
 Lane: Devpost, $10.000 cash (5k/3k/2k) + kredit Otari, deadline
 **11 Jan 2027 23:00 WIB** (16:00 UTC). Pemenang ~19 Jan 2027.
@@ -47,10 +47,26 @@ inspector manual jalan tanpa key.
   `agent-manifest.json` 200 (2.151 byte) CORS `*`,
   `agent_inspector.network.json` 200 (5.713 byte) CORS `*`.
 
+## QA + polish 13 Des 2026 pagi
+- Live terverifikasi ulang: halaman utama, agent-manifest.json,
+  agent_inspector.network.json, inspector.js, site-actions.js semua 200;
+  manifest CORS `Access-Control-Allow-Origin: *`.
+- Inspect live pakai core asli: situs sendiri A/100 (8/8 cek PASS),
+  example.com F/0 + 8 fix + manifestError 404 jujur.
+- Bug nyata ditemukan + diperbaiki: URL base tanpa slash akhir
+  (mis. bangfadli121-arch.github.io/agent-inspector) salah dibaca sebagai
+  nama network -> grade F palsu; sekarang retry sekali sebagai base -> A/100.
+- Fetch timeout 12 detik (situs lambat tidak menggantung UI), cek agents
+  multi-network tidak lagi ketimpa network terakhir, manifest array ditolak.
+- Polish: link shareable report di hasil, og/canonical meta.
+- Tes 7/7 pass (3 tes regresi baru). Draf Devpost final siap paste +
+  checklist form + urutan screenshot di DEVPOST-DRAFT.md.
+
 ## Belum / blocker
 1. Deploy selesai (lihat di atas).
-2. **Video belum dibuat** (wajib suara fadli sendiri, narasi AI dilarang).
-   Skrip ada di DEVPOST-DRAFT.md.
+2. **Video: visual bisu 91,68 detik selesai** (video/demo-visual.mp4 +
+   TIMING.md); tinggal voice note fadli sendiri (narasi AI dilarang),
+   lalu rakit + tunjukkan ke fadli sebelum upload.
 3. Belum register/join hackathon di Devpost, belum submit (sesuai tugas).
 4. Chat agen belum diuji end-to-end dengan key asli (butuh key Otari/OpenRouter
    milik pengunjung; jangan pakai key fadli tanpa kata dia).
@@ -68,5 +84,4 @@ inspector manual jalan tanpa key.
 Sedang-rendah: hanya 3 pemenang cash. Kekuatan: alat komunitas yang
 langsung berguna untuk kriteria Potential Impact + implementasi spec
 penuh (manifest, network, runtime, actions, bridge, BYOK) dan bisa
-dipanggil situs lain. Kelemahan: belum ada user/traction, video dan
-deploy masih menunggu fadli.
+dipanggil situs lain. Kelemahan: belum ada user/traction, video menunggu voice fadli.
