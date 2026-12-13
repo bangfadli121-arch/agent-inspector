@@ -1,4 +1,4 @@
-# Devpost draft — Agent Inspector (do not submit until video ready; public URL live 12 Dec 2026)
+# Devpost draft — Agent Inspector (FINAL, siap paste; jangan submit sampai video suara fadli jadi + kata fadli)
 
 **Project name:** Agent Inspector — grade any open agentic website
 
@@ -42,7 +42,7 @@ invents a score or calls a site "trusted".
 ## Accomplishments
 - Self-inspection grade A / 100, verified by automated tests.
 - `check_partner` passes: other sites can call this network.
-- 4/4 Node tests: URL resolution, self-grade, broken-site fixes, manifest→definition flow.
+- 7/7 Node tests: URL resolution, self-grade, broken-site fixes, manifest→definition flow, site-base-without-trailing-slash retry, multi-network graph validation, fetch timeout.
 
 ## What's next
 Directory mode (grade the contributed agentic websites list), badge embed
@@ -55,6 +55,18 @@ javascript, html, css, neuro-san-hocon, nsdeploy-runtime, mozilla-otari (BYOK)
 ## Try it out
 - Public URL: https://bangfadli121-arch.github.io/agent-inspector/
 - Repo: https://github.com/bangfadli121-arch/agent-inspector
+
+## Devpost form checklist (isi persis dari draf ini)
+- Project name: Agent Inspector — grade any open agentic website
+- Tagline: (baris Tagline di atas)
+- Built with: javascript, html, css, neuro-san-hocon, nsdeploy-runtime, mozilla-otari (BYOK)
+- Try it out links: URL publik + repo di atas
+- Video: YouTube <2 menit, suara fadli sendiri (visual bisu 91,68 dtk siap di video/demo-visual.mp4, timing video/TIMING.md) — BELUM upload
+- Screenshots (upload urut ini):
+  1. screenshots/report.png — self-inspect grade A 100/100 + evidence + 3 website actions connected
+  2. screenshots/home.png — halaman utama + form inspect
+  3. video/seg3-fixes.png — example.com grade F + fix list 8 item
+  4. video/seg4-settings.png — panel assistant + BYOK model settings
 
 ## Video script (<2 min, entrant explains on camera/voice — no AI narration)
 1. (0:00) "I'm Fadli. Agent Inspector grades agentic websites against the open agentic web spec."
