@@ -57,7 +57,8 @@ export class App {
       ${r.manifestError ? `<p class="err">Manifest could not be read: ${App.esc(r.manifestError)}. If the site works for its own visitors, it may be missing CORS headers for cross-origin callers.</p>` : ""}
       <table><thead><tr><th></th><th>Check</th><th>Points</th><th>Evidence</th></tr></thead><tbody>${rows}</tbody></table>
       ${agents}
-      ${r.fixes.length ? `<h3>Fix list</h3><ol>${r.fixes.map(f => `<li>${App.esc(f)}</li>`).join("")}</ol>` : "<p>No fixes needed. This site publishes a conformant agent network.</p>"}`;
+      ${r.fixes.length ? `<h3>Fix list</h3><ol>${r.fixes.map(f => `<li>${App.esc(f)}</li>`).join("")}</ol>` : "<p>No fixes needed. This site publishes a conformant agent network.</p>"}
+      <p><small><a href="?inspect=${encodeURIComponent(r.input)}">Shareable link to this report</a></small></p>`;
   }
 
   static boot() {
