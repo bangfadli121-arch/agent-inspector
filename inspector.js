@@ -39,10 +39,19 @@ export class Inspector {
     return { ok: true, base, manifestUrl: base + "agent-manifest.json", networkName };
   }
 
-  static async fetchJson(url, fetchFn) {
-    const res = await fetchFn(url, { headers: { accept: "application/json" } });
-    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
-    return res.json();
+  static async fetchJson(url, fetchFn, timeoutMs = 12000) {
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+    try {
+      const res = await fetchFn(url, { headers: { accept: "application/json" }, signal: ctrl?.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+      return await res.json();
+    } catch (e) {
+      if (e?.name === "AbortError") throw new Error(`Timed out after ${timeoutMs / 1000}s fetching ${url}`);
+      throw e;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
   }
 
   /** Grade a manifest + definitions. definitions: {networkName: object|null} */
@@ -53,7 +62,7 @@ export class Inspector {
       results.push({ id, label: meta[1], weight: meta[2], pass: !!pass, detail });
     };
     const networks = Array.isArray(manifest?.networks) ? manifest.networks : [];
-    add("manifest", !!manifest && typeof manifest === "object",
+    add("manifest", !!manifest && typeof manifest === "object" && !Array.isArray(manifest),
       manifest ? `brand: ${manifest.brand || "(none)"}` : "agent-manifest.json missing or not JSON");
     const listed = networks.filter(n => n?.name && n?.front_man && n?.hocon);
     add("networks", listed.length > 0,
@@ -61,8 +70,8 @@ export class Inspector {
     const loaded = listed.filter(n => definitions[n.name]);
     add("definition", listed.length > 0 && loaded.length === listed.length,
       `${loaded.length}/${listed.length} network definitions loaded`);
-    let agentDetail = "no definition to validate";
-    let agentsOk = false;
+    const agentDetails = [];
+    let agentsOk = loaded.length > 0;
     const summaries = [];
     for (const n of loaded) {
       const def = definitions[n.name];
@@ -72,8 +81,8 @@ export class Inspector {
       const frontOk = names.includes(n.front_man);
       const refsOk = tools.every(t => (t.tools || []).every(ref =>
         typeof ref !== "string" || ref.startsWith("website_") || ref.startsWith("http") || names.includes(ref)));
-      agentsOk = tools.length > 0 && frontOk && !dupes && refsOk;
-      agentDetail = `${n.name}: ${tools.length} agents [${names.join(", ")}], front ${frontOk ? "ok" : "MISSING"}, duplicates ${dupes ? "YES" : "none"}, dangling refs ${refsOk ? "none" : "YES"}`;
+      agentsOk = agentsOk && tools.length > 0 && frontOk && !dupes && refsOk;
+      agentDetails.push(`${n.name}: ${tools.length} agents [${names.join(", ")}], front ${frontOk ? "ok" : "MISSING"}, duplicates ${dupes ? "YES" : "none"}, dangling refs ${refsOk ? "none" : "YES"}`);
       summaries.push({
         network: n.name, frontMan: n.front_man, description: n.description || def.metadata?.description || "",
         agents: tools.filter(t => !String(t.name).startsWith("website_")).map(t => ({
@@ -83,7 +92,7 @@ export class Inspector {
         sampleQueries: n.sample_queries || def.metadata?.sample_queries || [],
       });
     }
-    add("agents", agentsOk, agentDetail);
+    add("agents", agentsOk, agentDetails.length ? agentDetails.join(" | ") : "no definition to validate");
     const router = manifest?.llm_router || {};
     add("router", !!(router.base_url || router.byok_router),
       router.base_url ? `router ${router.base_url}${router.byok_router ? ", BYOK offered" : ""}` : "no llm_router declared");
@@ -119,6 +128,21 @@ export class Inspector {
     let manifest = null, manifestError = null;
     try { manifest = await Inspector.fetchJson(target.manifestUrl, fetchFn); }
     catch (e) { manifestError = String(e.message || e); }
+    if (!manifest && target.networkName) {
+      // Ambiguous path: ".../agent-inspector" may be a site base without a
+      // trailing slash (e.g. a GitHub Pages project), not a network name.
+      // Retry once treating the full path as the base before grading F.
+      const altBase = target.base + encodeURIComponent(target.networkName) + "/";
+      try {
+        const alt = await Inspector.fetchJson(altBase + "agent-manifest.json", fetchFn);
+        if (alt && typeof alt === "object" && !Array.isArray(alt)) {
+          manifest = alt; manifestError = null;
+          target.base = altBase;
+          target.manifestUrl = altBase + "agent-manifest.json";
+          target.networkName = null;
+        }
+      } catch { /* keep the original error and target */ }
+    }
     const definitions = {};
     const defErrors = {};
     for (const n of manifest?.networks || []) {
